@@ -5,13 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Organizar pastas
-        run: |
-          for f in *__*; do
-            d="${f//__//}"
-            mkdir -p "$(dirname "$d")"
-            mv "$f" "$d"
-          done
+      - name: Abrir o zip do projeto
+        run: unzip -q gp50-android.zip
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: android-actions/setup-android@v3
@@ -19,5 +14,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.7 }
       - run: gradle :app:assembleDebug
+        working-directory: gp50-android
       - uses: actions/upload-artifact@v4
-        with: { name: gp50-ultimate-apk, path: app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: gp50-ultimate-apk, path: gp50-android/app/build/outputs/apk/debug/app-debug.apk }
